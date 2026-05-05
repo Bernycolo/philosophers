@@ -6,7 +6,7 @@
 /*   By: bconejo- <bconejo-@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/04 16:56:16 by bconejo-          #+#    #+#             */
-/*   Updated: 2026/05/04 19:34:10 by bconejo-         ###   ########.fr       */
+/*   Updated: 2026/05/05 14:52:41 by bconejo-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,26 +16,54 @@ long	ft_atol(char *str)
 {
 	long	n;
 	int		i;
+	int		signal;
 
+	signal = 1;
 	i = 0;
 	n = 0;
 	if (str[i] == '-')
-		return (0);
+	{
+		signal = -1;
+		i++;
+	}
 	while (str[i] >= '0' && str[i] <= '9')
 	{
 		n = (10 * n + (str[i] - '0'));
 		i++;
 	}
-	return (n);
+	if (str[i])
+		return (-1);
+	return (n * signal);
 }
 
-int	parse_in(int i, char **str, t_config *config)
+int	check_in(int ac, char **av)
 {
-	config->n_philos = ft_atol(str[1]);
-	config->time_to_die = ft_atol(str[2]);
-	config->time_to_eat = ft_atol(str[3]);
-	config->time_to_sleep = ft_atol(str[4]);
-	if (i == 6)
-		config->must_eat = ft_atol(str[5]);
-	return (0);
+	long	check_arg;
+	int		i;
+
+	i = 1;
+	while (i < ac)
+	{
+		check_arg = ft_atol(av[i]);
+		if (check_arg <= 0 || check_arg > INT_MAX)
+			return (0);
+		i++;
+	}
+	return (1);
+}
+
+int	parse_in(int ac, char **av, t_config *config)
+{
+	if (check_in(ac, av))
+	{
+		config->n_philos = ft_atol(av[1]);
+		config->time_to_die = ft_atol(av[2]);
+		config->time_to_eat = ft_atol(av[3]);
+		config->time_to_sleep = ft_atol(av[4]);
+		if (ac == 6)
+			config->must_eat = ft_atol(av[5]);
+	}
+	else
+		return (0);
+	return (1);
 }

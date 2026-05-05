@@ -6,31 +6,49 @@
 /*   By: bconejo- <bconejo-@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/04 14:06:27 by bconejo-          #+#    #+#             */
-/*   Updated: 2026/05/04 18:23:29 by bconejo-         ###   ########.fr       */
+/*   Updated: 2026/05/05 17:37:14 by bconejo-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PHILO_H
 # define PHILO_H
 
-# include <unistd.h>
+# include <limits.h>
+# include <pthread.h>
 # include <stdio.h>
 # include <stdlib.h>
 # include <string.h>
 # include <sys/time.h>
-# include <pthread.h>
-# include <limits.h>
+# include <unistd.h>
+
+typedef struct s_config	t_config;
+
+typedef struct s_philo
+{
+	int				id;
+	int				left_fork;
+	int				right_fork;
+	int				meals_eaten;
+	long			last_meal;
+	pthread_t		thread;
+	t_config		*config;
+}	t_philo;
 
 typedef struct s_config
 {
-	int		n_philos;
-	int		time_to_die;
-	int		time_to_eat;
-	int		time_to_sleep;
-	int		must_eat;
-	long	start_timestamp;
-}	t_config;
+	int				n_philos;
+	int				time_to_die;
+	int				time_to_eat;
+	int				time_to_sleep;
+	int				must_eat;
+	int				dead_flag;
+	long			start_time;
+	pthread_mutex_t	mutex_dead;
+	pthread_mutex_t	mutex_print;
+	pthread_mutex_t	*forks;
+	t_philo			*philos;
+}					t_config;
 
-int	parse_in(int i, char **str, t_config *config);
+int					parse_in(int i, char **av, t_config *config);
 
 #endif
