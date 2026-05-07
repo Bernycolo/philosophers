@@ -6,13 +6,13 @@
 /*   By: bconejo- <bconejo-@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/04 16:56:16 by bconejo-          #+#    #+#             */
-/*   Updated: 2026/05/05 14:52:41 by bconejo-         ###   ########.fr       */
+/*   Updated: 2026/05/07 13:35:01 by bconejo-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philo.h"
 
-long	ft_atol(char *str)
+static long	ft_atol(char *str)
 {
 	long	n;
 	int		i;
@@ -36,7 +36,7 @@ long	ft_atol(char *str)
 	return (n * signal);
 }
 
-int	check_in(int ac, char **av)
+static int	check_in(int ac, char **av)
 {
 	long	check_arg;
 	int		i;
@@ -62,6 +62,8 @@ int	parse_in(int ac, char **av, t_config *config)
 		config->time_to_sleep = ft_atol(av[4]);
 		if (ac == 6)
 			config->must_eat = ft_atol(av[5]);
+		else
+			config->must_eat = -1;
 	}
 	else
 		return (0);

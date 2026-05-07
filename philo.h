@@ -6,7 +6,7 @@
 /*   By: bconejo- <bconejo-@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/04 14:06:27 by bconejo-          #+#    #+#             */
-/*   Updated: 2026/05/05 17:37:14 by bconejo-         ###   ########.fr       */
+/*   Updated: 2026/05/07 13:33:50 by bconejo-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,5 +50,6 @@ typedef struct s_config
 }					t_config;
 
 int					parse_in(int i, char **av, t_config *config);
+void				init(t_config *config);
 
 #endif
