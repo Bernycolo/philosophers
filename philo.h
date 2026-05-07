@@ -6,7 +6,7 @@
 /*   By: bconejo- <bconejo-@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/04 14:06:27 by bconejo-          #+#    #+#             */
-/*   Updated: 2026/05/07 13:33:50 by bconejo-         ###   ########.fr       */
+/*   Updated: 2026/05/07 18:39:16 by bconejo-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,6 +42,7 @@ typedef struct s_config
 	int				time_to_sleep;
 	int				must_eat;
 	int				dead_flag;
+	int				mutex_initialized;
 	long			start_time;
 	pthread_mutex_t	mutex_dead;
 	pthread_mutex_t	mutex_print;
@@ -50,6 +51,7 @@ typedef struct s_config
 }					t_config;
 
 int					parse_in(int i, char **av, t_config *config);
-void				init(t_config *config);
-
+int					init(t_config *config);
+void				free_all(t_config *config);
+void				free_forks(t_config *config);
 #endif

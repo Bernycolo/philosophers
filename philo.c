@@ -6,7 +6,7 @@
 /*   By: bconejo- <bconejo-@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/04 14:14:12 by bconejo-          #+#    #+#             */
-/*   Updated: 2026/05/07 13:39:32 by bconejo-         ###   ########.fr       */
+/*   Updated: 2026/05/07 18:34:52 by bconejo-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,8 +40,17 @@ int	main(int ac, char **av)
 	{
 		if (parse_in(ac, av, &config))
 		{
-			init(&config);
-			print_config(&config);
+			if (init(&config))
+			{
+				print_config(&config);
+				free_all(&config);
+			}
+			else
+			{
+				write (2, "Memory allocated error\n", 23);
+				free_all(&config);
+				return (1);
+			}
 		}
 		else
 			write (2, "Number wrong\n", 13);

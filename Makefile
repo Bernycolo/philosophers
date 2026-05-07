@@ -6,7 +6,7 @@
 #    By: bconejo- <bconejo-@student.42malaga.com    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/05/07 10:16:56 by bconejo-          #+#    #+#              #
-#    Updated: 2026/05/07 12:52:52 by bconejo-         ###   ########.fr        #
+#    Updated: 2026/05/07 16:19:44 by bconejo-         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -22,7 +22,7 @@ GREEN = \033[0;32m
 RESET = \033[0m
 
 # Files
-SRC = philo.c parse_in.c init.c
+SRC = philo.c parse_in.c init.c free_mem.c
 OBJ = $(SRC:%.c=$(OBJ_DIR)/%.o)
 DEP = $(OBJ:.o=.d)
 
