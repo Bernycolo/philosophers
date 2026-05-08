@@ -1,0 +1,21 @@
+que te parece la función philo_eat?
+
+routine.c
+Voy a leer routine.c para enlazar la función philo_eat con líneas exactas.
+
+Read routine.c
+
+Resumen rápido: la idea es correcta (evitas deadlock alternando orden de tenedores), pero hay problemas de sincronización y de tiempo que conviene arreglar.
+
+Impresiones de tenedor: actualmente los mensajes "has taken a fork" no usan mutex_print, por lo que pueden mezclarse con otras salidas. Solución: bloquear mutex_print alrededor de cada printf (o envolver ambos prints).
+Timestamp erróneo: usas now = get_time() una vez al inicio y luego lo reutilizas para todos los prints; mejor actualizar now antes de cada mensaje para reflejar el tiempo real (o llamar get_time() justo antes de calcular timestamp).
+Actualización de last_meal: no actualizas philo->last_meal cuando empieza a comer. Debes asignar philo->last_meal = get_time() mientras proteges la escritura con el mutex apropiado (ahora usas mutex_dead para meals_eaten; aprovecha ese mutex o crea uno específico).
+Protección de contadores/flags: incrementas meals_eaten bajo mutex_dead — el nombre sugiere protección de la bandera de muerte, mezcla responsabilidades. Considera un mutex separado (mutex_meals) o renombra el actual para claridad.
+Coherencia de unlock: en tu flujo take_fork(); philo_eat(); drop_fork(); asumo que drop_fork() libera los mutex de los forks — eso está bien, pero documenta/asegura que siempre se llamará incluso si detectas dead_flag dentro de precise_sleep.
+Uso de timestamp para "is eating": imprimes "is eating" usando el now inicial; mejor recalcular para precisión.
+Errores en philo_routine: fuera de philo_eat — llamas philo_eat() sin pasar philo y lo mismo con take_fork()/drop_fork()/philo_sleep(); corrige esas llamadas.
+Cambios sugeridos mínimos dentro de philo_eat:
+
+antes de cada printf: now = get_time(); timestamp = now - philo->config->start_time; y proteger prints con mutex_print.
+justo antes de precise_sleep: lock meals/last_meal mutex, set philo->last_meal = get_time(); philo->meals_eaten++; unlock.
+asegúrate que drop_fork() libera ambos forks incluso si precise_sleep retorna temprano por dead_flag.

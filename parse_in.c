@@ -6,7 +6,7 @@
 /*   By: bconejo- <bconejo-@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/04 16:56:16 by bconejo-          #+#    #+#             */
-/*   Updated: 2026/05/08 15:17:30 by bconejo-         ###   ########.fr       */
+/*   Updated: 2026/05/08 18:13:30 by bconejo-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,15 +46,17 @@ static int	check_in(int ac, char **av)
 	{
 		check_arg = ft_atol(av[i]);
 		if (check_arg <= 0 || check_arg > INT_MAX)
-			return (0);
+			return (FAILURE);
 		i++;
 	}
-	return (1);
+	return (SUCCESS);
 }
 
 int	parse_in(int ac, char **av, t_config *config)
 {
-	if (ac == 5 || ac == 6)
+	if (ac != 5 && ac != 6)
+		return (write (2, "Wrong arguments number\n", 23), FAILURE);
+	else
 	{
 		if (check_in(ac, av))
 		{
@@ -66,12 +68,9 @@ int	parse_in(int ac, char **av, t_config *config)
 				config->must_eat = ft_atol(av[5]);
 			else
 				config->must_eat = -1;
-			return (1);
 		}
 		else
-			return (0);
+			return (write (2, "Invalid argument\n", 17), FAILURE);
 	}
-	else
-		write (2, "Wrong arguments number\n", 23);
-	return (0);
+	return (SUCCESS);
 }

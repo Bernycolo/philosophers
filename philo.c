@@ -6,7 +6,7 @@
 /*   By: bconejo- <bconejo-@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/04 14:14:12 by bconejo-          #+#    #+#             */
-/*   Updated: 2026/05/08 15:19:12 by bconejo-         ###   ########.fr       */
+/*   Updated: 2026/05/08 18:47:28 by bconejo-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,21 +36,12 @@ int	main(int ac, char **av)
 {
 	t_config		config;
 
-	if (parse_in(ac, av, &config))
-	{
-		if (init(&config))
-		{
-			print_config(&config);
-			free_all(&config);
-		}
-		else
-		{
-			write (2, "Memory allocated error\n", 23);
-			free_all(&config);
-			return (1);
-		}
-	}
-	else
-		write (2, "Number wrong\n", 13);
-	return (0);
+	if (!parse_in(ac, av, &config))
+		return (EXIT_FAILURE);
+	if (!init(&config))
+		return (write (2, "Memory allocated error\n", 23), EXIT_FAILURE);
+	run_philosophers(&config);
+	print_config(&config);
+	free_all(&config);
+	return (EXIT_SUCCESS);
 }

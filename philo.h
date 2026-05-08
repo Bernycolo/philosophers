@@ -6,7 +6,7 @@
 /*   By: bconejo- <bconejo-@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/04 14:06:27 by bconejo-          #+#    #+#             */
-/*   Updated: 2026/05/07 18:39:16 by bconejo-         ###   ########.fr       */
+/*   Updated: 2026/05/08 20:42:20 by bconejo-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,12 @@
 # include <string.h>
 # include <sys/time.h>
 # include <unistd.h>
+
+typedef enum e_status
+{
+	SUCCESS = 1,
+	FAILURE = 0
+}	t_status;
 
 typedef struct s_config	t_config;
 
@@ -54,4 +60,8 @@ int					parse_in(int i, char **av, t_config *config);
 int					init(t_config *config);
 void				free_all(t_config *config);
 void				free_forks(t_config *config);
+void				run_philosophers(t_config *config);
+long				get_time(void);
+void				precise_sleep(int duration_ms, t_philo *philo);
+
 #endif

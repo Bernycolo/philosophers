@@ -6,7 +6,7 @@
 /*   By: bconejo- <bconejo-@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/07 12:44:24 by bconejo-          #+#    #+#             */
-/*   Updated: 2026/05/07 19:09:14 by bconejo-         ###   ########.fr       */
+/*   Updated: 2026/05/08 19:00:06 by bconejo-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ static int	init_forks(t_config *config)
 	i = 0;
 	config->forks = malloc(sizeof(*config->forks) * config->n_philos);
 	if (!config->forks)
-		return (0);
+		return (FAILURE);
 	while (i < config->n_philos)
 	{
 		if (pthread_mutex_init(&config->forks[i], NULL) != 0)
@@ -37,11 +37,11 @@ static int	init_forks(t_config *config)
 				pthread_mutex_destroy(&config->forks[i]);
 			free(config->forks);
 			config->forks = NULL;
-			return (0);
+			return (FAILURE);
 		}
 		i++;
 	}
-	return (1);
+	return (SUCCESS);
 }
 
 static int	init_philos(t_config *config)
@@ -52,7 +52,7 @@ static int	init_philos(t_config *config)
 	if (!config->philos)
 	{
 		free_forks(config);
-		return (0);
+		return (FAILURE);
 	}
 	i = 0;
 	while (i < config->n_philos)
@@ -61,32 +61,28 @@ static int	init_philos(t_config *config)
 		config->philos[i].left_fork = config->philos[i].id;
 		config->philos[i].right_fork = (i + 1) % config->n_philos;
 		config->philos[i].meals_eaten = 0;
-		config->philos[i].last_meal = config->start_time;
+		config->philos[i].last_meal = 0;
 		config->philos[i].config = config;
 		i++;
 	}
-	return (1);
+	return (SUCCESS);
 }
 
 int	init(t_config *config)
 {
-	struct timeval	tv;
-
 	init_config(config);
 	if (!init_forks(config))
-		return (0);
-	gettimeofday(&tv, NULL);
-	config->start_time = (tv.tv_sec * 1000) + (tv.tv_usec / 1000);
+		return (FAILURE);
 	if (!init_philos(config))
-		return (0);
+		return (FAILURE);
 	if (pthread_mutex_init(&config->mutex_dead, NULL) != 0)
-		return (0);
+		return (free_all(config), FAILURE);
 	if (pthread_mutex_init(&config->mutex_print, NULL) != 0)
 	{
 		pthread_mutex_destroy(&config->mutex_dead);
 		free_all(config);
-		return (0);
+		return (FAILURE);
 	}
 	config->mutex_initialized = 1;
-	return (1);
+	return (SUCCESS);
 }
