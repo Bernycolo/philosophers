@@ -6,7 +6,7 @@
 /*   By: bconejo- <bconejo-@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/04 14:14:12 by bconejo-          #+#    #+#             */
-/*   Updated: 2026/05/07 18:34:52 by bconejo-         ###   ########.fr       */
+/*   Updated: 2026/05/08 15:19:12 by bconejo-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,26 +36,21 @@ int	main(int ac, char **av)
 {
 	t_config		config;
 
-	if (ac == 5 || ac == 6)
+	if (parse_in(ac, av, &config))
 	{
-		if (parse_in(ac, av, &config))
+		if (init(&config))
 		{
-			if (init(&config))
-			{
-				print_config(&config);
-				free_all(&config);
-			}
-			else
-			{
-				write (2, "Memory allocated error\n", 23);
-				free_all(&config);
-				return (1);
-			}
+			print_config(&config);
+			free_all(&config);
 		}
 		else
-			write (2, "Number wrong\n", 13);
+		{
+			write (2, "Memory allocated error\n", 23);
+			free_all(&config);
+			return (1);
+		}
 	}
 	else
-		write (2, "Wrong arguments number\n", 23);
+		write (2, "Number wrong\n", 13);
 	return (0);
 }

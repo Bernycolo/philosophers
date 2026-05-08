@@ -6,7 +6,7 @@
 /*   By: bconejo- <bconejo-@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/04 16:56:16 by bconejo-          #+#    #+#             */
-/*   Updated: 2026/05/07 13:35:01 by bconejo-         ###   ########.fr       */
+/*   Updated: 2026/05/08 15:17:30 by bconejo-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,18 +54,24 @@ static int	check_in(int ac, char **av)
 
 int	parse_in(int ac, char **av, t_config *config)
 {
-	if (check_in(ac, av))
+	if (ac == 5 || ac == 6)
 	{
-		config->n_philos = ft_atol(av[1]);
-		config->time_to_die = ft_atol(av[2]);
-		config->time_to_eat = ft_atol(av[3]);
-		config->time_to_sleep = ft_atol(av[4]);
-		if (ac == 6)
-			config->must_eat = ft_atol(av[5]);
+		if (check_in(ac, av))
+		{
+			config->n_philos = ft_atol(av[1]);
+			config->time_to_die = ft_atol(av[2]);
+			config->time_to_eat = ft_atol(av[3]);
+			config->time_to_sleep = ft_atol(av[4]);
+			if (ac == 6)
+				config->must_eat = ft_atol(av[5]);
+			else
+				config->must_eat = -1;
+			return (1);
+		}
 		else
-			config->must_eat = -1;
+			return (0);
 	}
 	else
-		return (0);
-	return (1);
+		write (2, "Wrong arguments number\n", 23);
+	return (0);
 }
