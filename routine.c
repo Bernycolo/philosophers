@@ -6,83 +6,90 @@
 /*   By: bconejo- <bconejo-@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/08 18:50:29 by bconejo-          #+#    #+#             */
-/*   Updated: 2026/05/08 20:57:41 by bconejo-         ###   ########.fr       */
+/*   Updated: 2026/05/09 03:04:11 by bconejo-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philo.h"
 
-void	philo_think(t_philo *philo)
+static void	philo_think(t_philo *philo)
 {
-	long			now;
-	long			timestamp;
-
-	now = get_time();
-	pthread_mutex_lock(&philo->config->mutex_print);
-	timestamp = now - philo->config->start_time;
-	printf("%ld %i is thinking\n", timestamp, philo->id);
-	pthread_mutex_unlock(&philo->config->mutex_print);
+	print_message(philo, "is thinking");
 }
 
-void	philo_eat(t_philo *philo)
+static void	philo_eat(t_philo *philo)
 {
-	long			now;
-	long			timestamp;
-
-	now = get_time();
 	if (philo->id % 2 == 0)
 	{
 		pthread_mutex_lock(&philo->config->forks[philo->right_fork]);
-		timestamp = now - philo->config->start_time;
-		printf("%ld %i has taken a fork\n", timestamp, philo->id);
+		print_message(philo, "has taken a fork");
 		pthread_mutex_lock(&philo->config->forks[philo->left_fork]);
-		timestamp = now - philo->config->start_time;
-		printf("%ld %i has taken a fork\n", timestamp, philo->id);
+		print_message(philo, "has taken a fork");
 	}
 	else
 	{
 		pthread_mutex_lock(&philo->config->forks[philo->left_fork]);
-		timestamp = now - philo->config->start_time;
-		printf("%ld %i has taken a fork\n", timestamp, philo->id);
+		print_message(philo, "has taken a fork");
 		pthread_mutex_lock(&philo->config->forks[philo->right_fork]);
-		timestamp = now - philo->config->start_time;
-		printf("%ld %i has taken a fork\n", timestamp, philo->id);
+		print_message(philo, "has taken a fork");
 	}
-	pthread_mutex_lock(&philo->config->mutex_print);
-	timestamp = now - philo->config->start_time;
-	printf("%ld %i is eating\n", timestamp, philo->id);
-	pthread_mutex_unlock(&philo->config->mutex_print);
+	print_message(philo, "is eating");
 	pthread_mutex_lock(&philo->config->mutex_dead);
-	philo->meals_eaten++;
+	philo->last_meal = get_time();
 	pthread_mutex_unlock(&philo->config->mutex_dead);
 	precise_sleep(philo->config->time_to_eat, philo);
+	philo->meals_eaten++;
+	pthread_mutex_unlock(&philo->config->forks[philo->left_fork]);
+	pthread_mutex_unlock(&philo->config->forks[philo->right_fork]);
 }
 
-void	*philo_routine(void *arg)
+static void	philo_sleep(t_philo *philo)
+{
+	print_message(philo, "is sleeping");
+	precise_sleep(philo->config->time_to_sleep, philo);
+}
+
+static void	*philo_routine(void *arg)
 {
 	t_philo	*philo;
 
 	philo = (t_philo *)arg;
 	if (philo->id % 2 == 0)
 		usleep(500);
-	while (philo->config->dead_flag == 0 && philo->config->must_eat > 0)
+	pthread_mutex_lock(&philo->config->mutex_dead);
+	while (philo->config->dead_flag == 0
+		&& (philo->config->must_eat < 0
+			|| philo->meals_eaten < philo->config->must_eat))
 	{
+		pthread_mutex_unlock(&philo->config->mutex_dead);
 		philo_think(philo);
-		take_fork();
-		philo_eat();
-		drop_fork();
-		philo_sleep();
+		philo_eat(philo);
+		philo_sleep(philo);
+		pthread_mutex_lock(&philo->config->mutex_dead);
 	}
+	pthread_mutex_unlock(&philo->config->mutex_dead);
+	return (NULL);
 }
 
 void	run_philosophers(t_config *config)
 {
-	struct timeval	tv;
 	int				i;
 
+	config->start_time = get_time();
 	i = 0;
-	gettimeofday(&tv, NULL);
-	config->start_time = (tv.tv_sec * 1000) + (tv.tv_usec / 1000);
 	while (i < config->n_philos)
-		config->philos[i++].last_meal = config->start_time;
+	{
+		config->philos[i].last_meal = config->start_time;
+		pthread_create(&config->philos[i].thread, NULL, philo_routine,
+			&config->philos[i]);
+		i++;
+	}
+	pthread_create(&config->philo_master, NULL, philo_master, config);
+	i = 0;
+	while (i < config->n_philos)
+	{
+		pthread_join(config->philos[i].thread, NULL);
+		i++;
+	}
+	pthread_join(config->philo_master, NULL);
 }

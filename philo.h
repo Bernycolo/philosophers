@@ -6,7 +6,7 @@
 /*   By: bconejo- <bconejo-@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/04 14:06:27 by bconejo-          #+#    #+#             */
-/*   Updated: 2026/05/08 20:42:20 by bconejo-         ###   ########.fr       */
+/*   Updated: 2026/05/09 02:24:48 by bconejo-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,6 +54,7 @@ typedef struct s_config
 	pthread_mutex_t	mutex_print;
 	pthread_mutex_t	*forks;
 	t_philo			*philos;
+	pthread_t		philo_master;
 }					t_config;
 
 int					parse_in(int i, char **av, t_config *config);
@@ -63,5 +64,7 @@ void				free_forks(t_config *config);
 void				run_philosophers(t_config *config);
 long				get_time(void);
 void				precise_sleep(int duration_ms, t_philo *philo);
+void				print_message(t_philo *philo, char *message);
+void				*philo_master(void *arg);
 
 #endif
