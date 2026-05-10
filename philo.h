@@ -6,7 +6,7 @@
 /*   By: bconejo- <bconejo-@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/04 14:06:27 by bconejo-          #+#    #+#             */
-/*   Updated: 2026/05/09 02:24:48 by bconejo-         ###   ########.fr       */
+/*   Updated: 2026/05/10 11:40:46 by bconejo-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,6 +51,7 @@ typedef struct s_config
 	int				mutex_initialized;
 	long			start_time;
 	pthread_mutex_t	mutex_dead;
+	pthread_mutex_t	mutex_last_meal;
 	pthread_mutex_t	mutex_print;
 	pthread_mutex_t	*forks;
 	t_philo			*philos;

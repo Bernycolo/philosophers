@@ -6,18 +6,21 @@
 /*   By: bconejo- <bconejo-@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/08 18:50:29 by bconejo-          #+#    #+#             */
-/*   Updated: 2026/05/09 03:04:11 by bconejo-         ###   ########.fr       */
+/*   Updated: 2026/05/10 11:24:32 by bconejo-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philo.h"
 
-static void	philo_think(t_philo *philo)
+static void	only_one_philo(t_philo *philo)
 {
-	print_message(philo, "is thinking");
+	pthread_mutex_lock(&philo->config->forks[0]);
+	print_message(philo, "has taken a fork");
+	precise_sleep(philo->config->time_to_die, philo);
+	pthread_mutex_unlock(&philo->config->forks[0]);
 }
 
-static void	philo_eat(t_philo *philo)
+static void	take_forks(t_philo *philo)
 {
 	if (philo->id % 2 == 0)
 	{
@@ -33,20 +36,22 @@ static void	philo_eat(t_philo *philo)
 		pthread_mutex_lock(&philo->config->forks[philo->right_fork]);
 		print_message(philo, "has taken a fork");
 	}
-	print_message(philo, "is eating");
 	pthread_mutex_lock(&philo->config->mutex_dead);
 	philo->last_meal = get_time();
 	pthread_mutex_unlock(&philo->config->mutex_dead);
-	precise_sleep(philo->config->time_to_eat, philo);
-	philo->meals_eaten++;
-	pthread_mutex_unlock(&philo->config->forks[philo->left_fork]);
-	pthread_mutex_unlock(&philo->config->forks[philo->right_fork]);
 }
 
-static void	philo_sleep(t_philo *philo)
+static void	philo_eat(t_philo *philo)
 {
-	print_message(philo, "is sleeping");
-	precise_sleep(philo->config->time_to_sleep, philo);
+	take_forks(philo);
+	if (!philo->config->dead_flag)
+		print_message(philo, "is eating");
+	precise_sleep(philo->config->time_to_eat, philo);
+	pthread_mutex_lock(&philo->config->mutex_dead);
+	philo->meals_eaten++;
+	pthread_mutex_unlock(&philo->config->mutex_dead);
+	pthread_mutex_unlock(&philo->config->forks[philo->left_fork]);
+	pthread_mutex_unlock(&philo->config->forks[philo->right_fork]);
 }
 
 static void	*philo_routine(void *arg)
@@ -54,20 +59,26 @@ static void	*philo_routine(void *arg)
 	t_philo	*philo;
 
 	philo = (t_philo *)arg;
-	if (philo->id % 2 == 0)
-		usleep(500);
-	pthread_mutex_lock(&philo->config->mutex_dead);
-	while (philo->config->dead_flag == 0
-		&& (philo->config->must_eat < 0
-			|| philo->meals_eaten < philo->config->must_eat))
+	if (philo->config->n_philos == 1)
+		only_one_philo(philo);
+	else
 	{
-		pthread_mutex_unlock(&philo->config->mutex_dead);
-		philo_think(philo);
-		philo_eat(philo);
-		philo_sleep(philo);
+		if (philo->id % 2 == 0)
+			precise_sleep(1, philo);
 		pthread_mutex_lock(&philo->config->mutex_dead);
+		while (philo->config->dead_flag == 0
+			&& (philo->config->must_eat < 0
+				|| philo->meals_eaten < philo->config->must_eat))
+		{
+			pthread_mutex_unlock(&philo->config->mutex_dead);
+			print_message(philo, "is thinking");
+			philo_eat(philo);
+			print_message(philo, "is sleeping");
+			precise_sleep(philo->config->time_to_sleep, philo);
+			pthread_mutex_lock(&philo->config->mutex_dead);
+		}
+		pthread_mutex_unlock(&philo->config->mutex_dead);
 	}
-	pthread_mutex_unlock(&philo->config->mutex_dead);
 	return (NULL);
 }
 

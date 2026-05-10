@@ -6,12 +6,12 @@
 /*   By: bconejo- <bconejo-@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/04 14:14:12 by bconejo-          #+#    #+#             */
-/*   Updated: 2026/05/08 18:47:28 by bconejo-         ###   ########.fr       */
+/*   Updated: 2026/05/09 13:21:00 by bconejo-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philo.h"
-
+/*
 static void	print_config(t_config *config)
 {
 	int	i;
@@ -30,7 +30,7 @@ static void	print_config(t_config *config)
 			config->philos[i].right_fork, config->philos[i].last_meal);
 		i++;
 	}
-}
+}*/
 
 int	main(int ac, char **av)
 {
@@ -41,7 +41,6 @@ int	main(int ac, char **av)
 	if (!init(&config))
 		return (write (2, "Memory allocated error\n", 23), EXIT_FAILURE);
 	run_philosophers(&config);
-	print_config(&config);
 	free_all(&config);
 	return (EXIT_SUCCESS);
 }
