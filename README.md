@@ -1,2 +1,125 @@
+_This project has been created as part of the 42 curriculum by **bconejo-**_
+
 # philosophers
-El problema de la cena de los filósofos o problema de los filósofos cenando es un problema clásico de las ciencias de la computación propuesto por Edsger Dijkstra en 1965 para representar el problema de la sincronización de procesos en un sistema operativo.
+
+C project that implements the classic Dining Philosophers Problem using multithreading and mutexes to synchronize processes and prevent deadlocks.
+
+## Description
+
+The Dining Philosophers Problem is a classic synchronization problem proposed by Edsger Dijkstra in 1965. It simulates a scenario where philosophers sit at a table, alternating between thinking and eating. Each philosopher needs two forks to eat, but only one fork is available between each pair of adjacent philosophers. The challenge is to design a protocol that prevents deadlock and starvation while allowing philosophers to eat and think.
+
+This project implements a solution using POSIX threads (pthreads) and mutexes to ensure proper synchronization and simulate realistic timing scenarios.
+
+## Objectives
+
+- Create and manage multiple philosopher threads.
+- Implement fork synchronization using mutexes to prevent race conditions.
+- Detect and prevent deadlock situations.
+- Monitor philosopher states (thinking, eating, sleeping).
+- Detect death conditions and stop execution when a philosopher starves.
+- Track meal counts when a limit is specified.
+- Manage precise timing for realistic simulation.
+- Free all allocated resources correctly.
+- Avoid memory leaks on both success and error paths.
+
+### Project Structure
+
+```text
+/
+├── Makefile                  # Compiles the philosophers executable
+├── philo.h                   # Main header, structs, mutexes, and function prototypes
+├── philo.c                   # Program entry point
+├── parse_in.c                # Argument parsing and validation
+├── init.c                    # Initialization of config and philosopher threads
+├── philo_master.c            # Monitor thread for death detection and state checking
+├── routine.c                 # Philosopher routine (eat, think, sleep cycle)
+├── utils.c                   # Utility functions for timing and messaging
+└── free_mem.c                # Memory cleanup and resource deallocation
+```
+
+### How It Works
+
+The program spawns n philosopher threads and creates n mutexes representing forks.
+Each philosopher repeatedly:
+Attempts to pick up the left and right forks (mutexes).
+Eats for time_to_eat milliseconds.
+Releases the forks.
+Sleeps for time_to_sleep milliseconds.
+Thinks.
+A separate master thread (philo_master) continuously checks:
+If any philosopher has not eaten within time_to_die milliseconds and marks them as dead.
+If the optional must_eat count is reached by all philosophers.
+All output printing is serialized with a mutex_print to avoid mixed messages.
+Access to shared state (like dead_flag and last_meal) is protected by appropriate mutexes.
+Input Parameters
+The program accepts command-line arguments in this order:
+
+- number_of_philosophers (int) — number of philosophers (and forks).
+- time_to_die (ms) — time in milliseconds that a philosopher may go without eating before dying.
+- time_to_eat (ms) — time in milliseconds a philosopher spends eating.
+- time_to_sleep (ms) — time in milliseconds a philosopher spends sleeping.
+- number_of_times_each_philosopher_must_eat (int, optional) — if specified, the simulation ends when each philosopher has eaten this many times.
+
+Example valid invocations:
+./philo 5 800 200 200
+./philo 4 410 200 200 7
+Synchronization Strategy
+Each fork is a pthread_mutex_t in an array of forks.
+A mutex_dead, mutex_last_meal, and mutex_print protect shared flags and printing.
+Philosophers acquire forks in a consistent order and release them after eating to reduce the risk of deadlock.
+The master thread atomically checks timestamps and updates dead_flag to stop the simulation once a death is detected.
+Precise sleeping is implemented to allow timely checks for death during sleep cycles.
+Memory Management and Cleanup
+All dynamically allocated memory (philosopher array, forks array) is freed on termination.
+All mutexes are destroyed before program exit.
+Threads are joined where appropriate to ensure graceful shutdown.
+Error paths perform cleanup before returning to avoid leaks.
+Cleanup helpers are implemented in free_mem.c.
+
+Compilation
+Requirements:
+
+C compiler (e.g., cc, clang)
+make
+POSIX environment with pthread support (Linux, macOS, BSD)
+To compile the project, run:
+make
+This produces the philo executable. Available Makefile targets:
+
+make or make all — build the executable
+make clean — remove object directory
+Usage
+Run the simulation:
+
+Examples:
+
+Output consists of timestamped events (milliseconds since start) and philosopher IDs, for example:
+
+Messages may include:
+
+has taken a fork
+is eating
+is sleeping
+is thinking
+died
+Expected Behavior
+Properly synchronized access to forks (no two philosophers eat using the same fork simultaneously).
+Master thread detects and prints death immediately when conditions are met.
+If must_eat is provided, the program exits cleanly once all philosophers have eaten the required number of times.
+No memory leaks or dangling mutexes at program exit.
+Testing Suggestions
+Test small numbers (2–5 philosophers) to validate basic behavior.
+Test edge timings: short time_to_die to ensure death detection works.
+Test with and without must_eat to validate completion logic.
+Use tools like valgrind (Linux) or Xcode Instruments (macOS) to check for memory leaks if available.
+Resources
+Dining Philosophers Problem — https://en.wikipedia.org/wiki/Dining_philosophers_problem
+POSIX Threads Programming — https://pubs.opengroup.org/onlinepubs/9699919799/
+pthread_mutex documentation — https://man7.org/linux/man-pages/man3/pthread_mutex_lock.3.html
+gettimeofday and timing primitives — https://man7.org/linux/man-pages/man2/gettimeofday.2.html
+
+Use of AI
+AI was used to assist with README structure and wording.
+
+Author
+bconejo- (42 Málaga)
