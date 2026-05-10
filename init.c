@@ -6,7 +6,7 @@
 /*   By: bconejo- <bconejo-@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/07 12:44:24 by bconejo-          #+#    #+#             */
-/*   Updated: 2026/05/08 19:00:06 by bconejo-         ###   ########.fr       */
+/*   Updated: 2026/05/10 13:31:20 by bconejo-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,8 +77,14 @@ int	init(t_config *config)
 		return (FAILURE);
 	if (pthread_mutex_init(&config->mutex_dead, NULL) != 0)
 		return (free_all(config), FAILURE);
+	if (pthread_mutex_init(&config->mutex_last_meal, NULL) != 0)
+	{
+		pthread_mutex_destroy(&config->mutex_dead);
+		return (free_all(config), FAILURE);
+	}
 	if (pthread_mutex_init(&config->mutex_print, NULL) != 0)
 	{
+		pthread_mutex_destroy(&config->mutex_last_meal);
 		pthread_mutex_destroy(&config->mutex_dead);
 		free_all(config);
 		return (FAILURE);
