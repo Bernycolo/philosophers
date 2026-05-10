@@ -6,7 +6,7 @@
 /*   By: bconejo- <bconejo-@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/04 16:56:16 by bconejo-          #+#    #+#             */
-/*   Updated: 2026/05/08 18:13:30 by bconejo-         ###   ########.fr       */
+/*   Updated: 2026/05/10 18:28:59 by bconejo-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,7 +55,13 @@ static int	check_in(int ac, char **av)
 int	parse_in(int ac, char **av, t_config *config)
 {
 	if (ac != 5 && ac != 6)
-		return (write (2, "Wrong arguments number\n", 23), FAILURE);
+	{
+		write (2, "Invalid number of arguments\n", 28);
+		write (2, "\tUsage: ./philo <n of philos>", 29);
+		write (2, " <ms to die> <ms to eat> <ms to sleep> ", 39);
+		write (2, "[times must eat]\n", 17);
+		return (FAILURE);
+	}
 	else
 	{
 		if (check_in(ac, av))
@@ -70,7 +76,7 @@ int	parse_in(int ac, char **av, t_config *config)
 				config->must_eat = -1;
 		}
 		else
-			return (write (2, "Invalid argument\n", 17), FAILURE);
+			return (write(2, "Invalid argument\n", 17), FAILURE);
 	}
 	return (SUCCESS);
 }

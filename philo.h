@@ -6,7 +6,7 @@
 /*   By: bconejo- <bconejo-@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/04 14:06:27 by bconejo-          #+#    #+#             */
-/*   Updated: 2026/05/10 11:40:46 by bconejo-         ###   ########.fr       */
+/*   Updated: 2026/05/10 18:25:55 by bconejo-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,14 +58,25 @@ typedef struct s_config
 	pthread_t		philo_master;
 }					t_config;
 
+/*					Parse input				*/
 int					parse_in(int i, char **av, t_config *config);
+
+/*					Initialization				*/
 int					init(t_config *config);
+
+/*					Memory management			*/
 void				free_all(t_config *config);
 void				free_forks(t_config *config);
+
+/*					Simulation				*/
 void				run_philosophers(t_config *config);
+
+/*					Utilities					*/
 long				get_time(void);
 void				precise_sleep(int duration_ms, t_philo *philo);
-void				print_message(t_philo *philo, char *message);
+void				print_message(t_philo *philo, char *message, int must_die);
+
+/*					Monitoring					*/
 void				*philo_master(void *arg);
 
 #endif

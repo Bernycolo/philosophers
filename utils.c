@@ -6,7 +6,7 @@
 /*   By: bconejo- <bconejo-@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/08 20:02:44 by bconejo-          #+#    #+#             */
-/*   Updated: 2026/05/09 16:16:24 by bconejo-         ###   ########.fr       */
+/*   Updated: 2026/05/10 16:09:35 by bconejo-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,7 @@ void	precise_sleep(int duration_ms, t_philo *philo)
 	}
 }
 
-void	print_message(t_philo *philo, char *message)
+void	print_message(t_philo *philo, char *message, int must_die)
 {
 	long	timestamp;
 
@@ -48,6 +48,13 @@ void	print_message(t_philo *philo, char *message)
 	if (philo->config->dead_flag)
 	{
 		pthread_mutex_unlock(&philo->config->mutex_dead);
+		if (must_die)
+		{
+			pthread_mutex_lock(&philo->config->mutex_print);
+			timestamp = get_time() - philo->config->start_time;
+			printf("%ld %i died\n", timestamp, philo->id + 1);
+			pthread_mutex_unlock(&philo->config->mutex_print);
+		}
 		return ;
 	}
 	pthread_mutex_unlock(&philo->config->mutex_dead);

@@ -6,7 +6,7 @@
 /*   By: bconejo- <bconejo-@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/09 02:17:18 by bconejo-          #+#    #+#             */
-/*   Updated: 2026/05/10 14:34:52 by bconejo-         ###   ########.fr       */
+/*   Updated: 2026/05/10 16:53:28 by bconejo-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,6 @@ static int	check_death(t_config *config)
 {
 	int		i;
 	int		completed;
-	long	timestamp;
 
 	i = 0;
 	while (i < config->n_philos)
@@ -31,10 +30,7 @@ static int	check_death(t_config *config)
 			pthread_mutex_unlock(&config->mutex_last_meal);
 			config->dead_flag = 1;
 			pthread_mutex_unlock(&config->mutex_dead);
-			pthread_mutex_lock(&config->mutex_print);
-			timestamp = get_time() - config->start_time;
-			printf("%ld %i died\n", timestamp, config->philos[i].id + 1);
-			pthread_mutex_unlock(&config->mutex_print);
+			print_message(&config->philos[i], "", 1);
 			return (SUCCESS);
 		}
 		pthread_mutex_unlock(&config->mutex_last_meal);
