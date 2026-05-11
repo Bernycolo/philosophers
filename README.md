@@ -2,7 +2,7 @@ _This project has been created as part of the 42 curriculum by **bconejo-**_
 
 # Philosophers
 
-C project that implements the classic Dining Philosophers Problem using multithreading and mutexes to synchronize processes and prevent deadlocks.
+C project that implements the classic Dining Philosophers Problem using multithreading and mutexes to synchronize the philosophers and prevent deadlocks.
 
 ## Description
 
@@ -141,6 +141,24 @@ died
 - If must_eat is provided, the program exits cleanly once all philosophers have eaten the required number of times.
 - No memory leaks or dangling mutexes at program exit.
 
+**Valgrind**
+
+To compile the project with debug symbols for Valgrind, use:
+
+- ```make re CFLAGS="-Wall -Werror -Wextra -g -O0"```
+
+To check memory leaks:
+
+- ```valgrind --leak-check=full --show-leak-kinds=all --track-origins=yes ./philo 5 800 200 20```
+
+To check race conditions on Linux, use Helgrind:
+
+```valgrind --tool=helgrind ./philo 5 800 200 200```
+
+You can also try DRD:
+
+```valgrind --tool=drd ./philo 5 800 200 200```
+
 ## Resources
 
 - [Dining Philosophers Problem](https://en.wikipedia.org/wiki/Dining_philosophers_problem)
@@ -151,7 +169,10 @@ died
 
 ### Use of AI
 
-AI was used to assist with README structure and wording.
+AI was used as support for:
+
+- to better understand how to plan the project and organize its main components before implementation.
+- was also used to help with documentation wording and review.
 
 ### Author
 
