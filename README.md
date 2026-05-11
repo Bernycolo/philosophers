@@ -165,6 +165,7 @@ You can also try DRD:
 - [POSIX Threads Programming](https://pubs.opengroup.org/onlinepubs/9699919799/)
 - [pthread_mutex documentation](https://man7.org/linux/man-pages/man3/pthread_mutex_lock.3.html)
 - [gettimeofday and timing primitives](https://man7.org/linux/man-pages/man2/gettimeofday.2.html)
+- [Concurrent processing (threads and mutex) of a table - UCM3](https://www.it.uc3m.es/pbasanta/asng/course_notes/c_threads_activities_multi_thread_loop_mutex_es.html)
 - [Tester created by _dantonik_ ](https://github.com/dantonik/42-philosophers-tester)
 
 ### Use of AI
