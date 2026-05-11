@@ -153,11 +153,11 @@ To check memory leaks:
 
 To check race conditions on Linux, use Helgrind:
 
-```valgrind --tool=helgrind ./philo 5 800 200 200```
+```valgrind --tool=helgrind ./philo 4 800 200 200```
 
 You can also try DRD:
 
-```valgrind --tool=drd ./philo 5 800 200 200```
+```valgrind --tool=drd ./philo 4 800 200 200```
 
 ## Resources
 
