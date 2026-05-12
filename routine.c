@@ -6,7 +6,7 @@
 /*   By: bconejo- <bconejo-@student.42malaga.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/08 18:50:29 by bconejo-          #+#    #+#             */
-/*   Updated: 2026/05/10 17:48:31 by bconejo-         ###   ########.fr       */
+/*   Updated: 2026/05/12 18:19:31 by bconejo-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,10 +69,10 @@ static void	*philo_routine(void *arg)
 				|| philo->meals_eaten < philo->config->must_eat))
 		{
 			pthread_mutex_unlock(&philo->config->mutex_dead);
-			print_message(philo, "is thinking", 0);
 			philo_eat(philo);
 			print_message(philo, "is sleeping", 0);
 			precise_sleep(philo->config->time_to_sleep, philo);
+			print_message(philo, "is thinking", 0);
 			pthread_mutex_lock(&philo->config->mutex_dead);
 		}
 		pthread_mutex_unlock(&philo->config->mutex_dead);
