@@ -220,12 +220,14 @@ _This project has been created as part of the 42 curriculum by **bconejo-**_
 C project that implements the classic Dining Philosophers Problem using multithreading and mutexes to synchronize the philosophers and prevent deadlocks.
 
 ## Description
+[⬆️ Back to Top](#-english)
 
 The Dining Philosophers Problem is a classic synchronization problem proposed by Edsger Dijkstra in 1965. It simulates a scenario where philosophers sit at a table, alternating between thinking and eating. Each philosopher needs two forks to eat, but only one fork is available between each pair of adjacent philosophers. The challenge is to design a protocol that prevents deadlock and starvation while allowing philosophers to eat and think.
 
 This project implements a solution using POSIX threads (pthreads) and mutexes to ensure proper synchronization and simulate realistic timing scenarios.
 
 ## Objectives
+[⬆️ Back to Top](#-english)
 
 - Create and manage multiple philosopher threads.
 - Implement fork synchronization using mutexes to prevent race conditions.
@@ -253,6 +255,7 @@ This project implements a solution using POSIX threads (pthreads) and mutexes to
 ```
 
 ### How It Works
+[⬆️ Back to Top](#-english)
 
 The program spawns n philosopher threads and creates n mutexes representing forks.
 
@@ -309,6 +312,7 @@ Precise sleeping is implemented to allow timely checks for death during sleep cy
 - Cleanup helpers are implemented in free_mem.c.
 
 ## Instructions
+[⬆️ Back to Top](#-english)
 
 ### Compilation
 
@@ -375,6 +379,7 @@ You can also try DRD:
 ```valgrind --tool=drd ./philo 4 800 200 200```
 
 ## Resources
+[⬆️ Back to Top](#-english)
 
 - [Dining Philosophers Problem](https://en.wikipedia.org/wiki/Dining_philosophers_problem)
 - [POSIX Threads Programming](https://pubs.opengroup.org/onlinepubs/9699919799/)
